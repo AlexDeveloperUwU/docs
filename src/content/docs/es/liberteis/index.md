@@ -24,6 +24,13 @@ El resultado es la aplicación que puedes encontrar, descargar y ejecutar [en es
 - Exportación de la lista de usuarios y de la lista de eventos en distintos formatos.
 - Traducciones disponibles al gallego, español e inglés.
 
+## Siguientes pasos
+
+| Quiero... | Lee |
+| --- | --- |
+| Instalar LiberTeis en mi servidor | [Instalar LiberTeis](/es/liberteis/installation/) |
+| Actualizar una instalación existente | [Actualizar LiberTeis](/es/liberteis/update/) |
+
 ## Autor
 
 - [@AlexDeveloperUwU](https://www.github.com/AlexDeveloperUwU)

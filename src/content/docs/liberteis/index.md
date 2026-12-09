@@ -24,6 +24,13 @@ The result is the application you can find, download and run [in this repository
 - Export of both the user list and the event list in several formats.
 - Translations available in Galician, Spanish and English.
 
+## Where to go next
+
+| I want to... | Read |
+| --- | --- |
+| Install LiberTeis on my server | [Installing LiberTeis](/liberteis/installation/) |
+| Update an existing installation | [Updating LiberTeis](/liberteis/update/) |
+
 ## Author
 
 - [@AlexDeveloperUwU](https://www.github.com/AlexDeveloperUwU)

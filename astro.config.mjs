@@ -1,5 +1,9 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import starlightLinksValidator from "starlight-links-validator";
+import starlightImageZoom from "starlight-image-zoom";
+import starlightLlmsTxt from "starlight-llms-txt";
+import starlightScrollToTop from "starlight-scroll-to-top";
 
 const logo =
   "https://raw.githubusercontent.com/AlexDeveloperUwU/alexdev-files/refs/heads/main/images/Logo%20wo%20bg.png";
@@ -47,6 +51,15 @@ export default defineConfig({
         baseUrl: "https://github.com/AlexDeveloperUwU/docs/edit/main/",
       },
       lastUpdated: true,
+      plugins: [
+        starlightLinksValidator(),
+        starlightImageZoom(),
+        starlightLlmsTxt({
+          projectName: "AlexDevUwU Docs",
+          description: "Documentation for AlexDeveloperUwU's projects: Clipperino, LiberTeis and Logging.",
+        }),
+        starlightScrollToTop(),
+      ],
       customCss: ["./src/styles/custom.css"],
       components: {
         Footer: "./src/components/Footer.astro",

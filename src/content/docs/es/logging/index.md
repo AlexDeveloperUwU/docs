@@ -41,9 +41,11 @@ Las funciones del evento ancho no llaman al logger hasta `endEvent`, y lo hacen 
 
 ## Siguientes pasos
 
-- [Instalación](/es/logging/installation/): instala y obtén tu primera línea de log.
-- [Configuración](/es/logging/configuration/): todas las opciones, variables de entorno y formatos de salida.
-- [Uso](/es/logging/usage/): eventos anchos, operaciones anidadas, Express, errores y redacción.
+| Quiero... | Lee |
+| --- | --- |
+| Instalarla y obtener mi primera línea de log | [Instalación](/es/logging/installation/) |
+| Consultar una opción, variable de entorno o formato de salida | [Configuración](/es/logging/configuration/) |
+| Usar eventos anchos, operaciones anidadas, Express, errores y redacción | [Uso](/es/logging/usage/) |
 
 ## Autor
 

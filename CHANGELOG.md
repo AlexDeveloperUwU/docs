@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.1] - 2026-12-09
+
+### Added
+- `templates/` with a style guide, page templates (project landing, installation, guide, technical), a project README template, a changelog template and a new-project checklist. Internal only, not published on the site.
+- `CLAUDE.md` pointing to the templates and the documentation rules.
+- Starlight plugins: `starlight-links-validator` (fails the build on broken links), `starlight-image-zoom`, `starlight-llms-txt` and `starlight-scroll-to-top`.
+
+### Changed
+- LiberTeis and Logging landing pages and the Logging usage page now follow the shared section names (Where to go next, Next steps), in English, Spanish and Galician.
+
 ## [2.2.0] - 2026-12-09
 
 ### Added

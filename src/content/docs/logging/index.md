@@ -39,11 +39,13 @@ The wide-event functions never call the logger until `endEvent`, and they do so 
 - **Framework-agnostic**: works in web apps, CLIs, workers, cron jobs and queue consumers.
 - **Graceful shutdown**: `close()` flushes buffered Seq batches before exit.
 
-## Next steps
+## Where to go next
 
-- [Installation](/logging/installation/): install and get your first log line.
-- [Configuration](/logging/configuration/): every option, env var and output format.
-- [Usage](/logging/usage/): wide events, nested operations, Express, errors and redaction.
+| I want to... | Read |
+| --- | --- |
+| Install it and get my first log line | [Installation](/logging/installation/) |
+| Look up an option, env var or output format | [Configuration](/logging/configuration/) |
+| Use wide events, nested operations, Express, errors and redaction | [Usage](/logging/usage/) |
 
 ## Author
 

@@ -185,6 +185,6 @@ const destination = new Writable({
 const { logger } = createLogger({ service: "test", destination });
 ```
 
-## Máis información
+## Seguintes pasos
 
 A referencia completa, o razoamento do deseño e unha guía de migración están no repositorio do paquete: `docs/USAGE.md` e `docs/SPEC.md`.
