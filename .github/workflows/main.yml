@@ -10,26 +10,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v2
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-    - name: Use Node.js v18
-      uses: actions/setup-node@v3
-      with:
-        node-version: 18
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
 
-    - name: Install dependencies
-      run: npm install
+      - name: Install dependencies
+        run: npm ci
 
-    - name: Build documentation
-      run: npm run docs:build
+      - name: Build documentation
+        run: npm run build
 
-    - name: Deploy to gh-pages
-      uses: peaceiris/actions-gh-pages@v3.9.3
-      with:
-        personal_token: ${{ secrets.GH_TOKENBOT }}
-        publish_dir: ./.vitepress/dist
-        force_orphan: true
-        user_name: 'AlexDeveloperBot'
-        user_email: 'hosting@alexdevuwu.com'
-        commit_message: "Deploy documentation to gh-pages"
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.GH_TOKENBOT }}
+          publish_dir: ./dist
+          force_orphan: true
+          user_name: "AlexDeveloperBot"
+          user_email: "hosting@alexdevuwu.com"
+          commit_message: "Deploy documentation to gh-pages"

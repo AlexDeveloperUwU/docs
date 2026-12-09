@@ -1,0 +1,18 @@
+:root {
+  --sl-color-accent-low: #0b3a47;
+  --sl-color-accent: #1ba1c2;
+  --sl-color-accent-high: #8fdcec;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #c5eaf3;
+  --sl-color-accent: #14829c;
+  --sl-color-accent-high: #0b4a5a;
+}
+
+.hero h1 {
+  background: linear-gradient(0deg, #1ba1c2, #44ae9e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
