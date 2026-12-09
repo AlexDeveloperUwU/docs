@@ -31,6 +31,7 @@ export default defineConfig({
         baseUrl: "https://github.com/AlexDeveloperUwU/docs/edit/main/",
       },
       lastUpdated: true,
+      customCss: ["./src/styles/custom.css"],
       components: { Footer: "./src/components/Footer.astro" },
       head: [
         { tag: "link", attrs: { rel: "icon", href: logo } },

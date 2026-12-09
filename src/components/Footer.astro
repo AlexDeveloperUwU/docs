@@ -15,8 +15,9 @@ const lang = Astro.locals.starlightRoute.lang as keyof typeof text;
 <style>
   .sl-footer-note {
     margin-top: 1rem;
+    font-family: var(--font-mono);
     font-size: var(--sl-text-sm);
-    color: var(--sl-color-gray-3);
+    color: var(--syntax-comment, var(--sl-color-gray-3));
     text-align: center;
   }
 </style>

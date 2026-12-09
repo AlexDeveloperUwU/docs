@@ -1,0 +1,368 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* Mirrors the portfolio's terminal / code-editor look (tokens from its main.css). */
+:root {
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --surface-0: #020617;
+  --surface-1: #0f172a;
+  --surface-2: #151e2c;
+  --surface-3: #1e2d42;
+  --border-subtle: #2d3a54;
+  --border-default: #3b4d69;
+  --accent: #3b82f6;
+  --accent-dim: #60a5fa;
+  --accent-secondary: #06b6d4;
+  --syntax-comment: #7d8fa8;
+  --syntax-string: #10b981;
+  --syntax-function: #f59e0b;
+  --syntax-semicolon: #4a5b7a;
+  --titlebar: #2c394f;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --sl-font: var(--font-sans);
+  --sl-font-system: var(--font-sans);
+  --sl-font-system-mono: var(--font-mono);
+  --sl-content-width: 50rem;
+}
+
+/* The portfolio is dark only: light mode uses the same palette and the picker is hidden. */
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  color-scheme: dark;
+  --sl-color-accent-low: #172a4d;
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: var(--accent-dim);
+  --sl-color-white: #f1f5f9;
+  --sl-color-gray-1: #e2e8f0;
+  --sl-color-gray-2: #cbd5e1;
+  --sl-color-gray-3: #94a3b8;
+  --sl-color-gray-4: #64748b;
+  --sl-color-gray-5: var(--border-subtle);
+  --sl-color-gray-6: var(--surface-2);
+  --sl-color-gray-7: var(--surface-1);
+  --sl-color-black: var(--surface-0);
+  --sl-color-bg: var(--surface-0);
+  --sl-color-bg-nav: rgb(15 23 42 / 0.8);
+  --sl-color-bg-sidebar: var(--surface-1);
+  --sl-color-bg-inline-code: var(--surface-3);
+  --sl-color-hairline: var(--border-subtle);
+  --sl-color-hairline-light: var(--border-subtle);
+  --sl-color-hairline-shade: var(--surface-0);
+  --sl-color-text: #cbd5e1;
+  --sl-color-text-accent: var(--accent-dim);
+}
+
+starlight-theme-select {
+  display: none;
+}
+
+/* Ambient glow background */
+body {
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 10%, rgb(59 130 246 / 0.1) 0%, transparent 100%),
+    radial-gradient(ellipse 60% 40% at 85% 90%, rgb(6 182 212 / 0.07) 0%, transparent 100%),
+    linear-gradient(135deg, #020617 0%, #0f172a 50%, #020617 100%) fixed;
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) var(--surface-1);
+}
+
+/* Header: terminal prompt logo, blurred bar */
+header.header {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.site-title {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #fff;
+}
+
+.site-title::before {
+  content: ">";
+  color: var(--accent);
+}
+
+.site-title::after {
+  content: "_";
+  color: var(--accent);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.site-title:hover {
+  color: transparent;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Headings: `// ` comment prefix + gradient, like the portfolio sections */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+}
+
+.sl-markdown-content h2 {
+  margin-top: 2.5rem;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sl-markdown-content h2::before {
+  content: "// ";
+  color: var(--syntax-comment);
+  -webkit-text-fill-color: var(--syntax-comment);
+}
+
+.sl-markdown-content h3 {
+  color: var(--accent-dim);
+}
+
+/* Links */
+.sl-markdown-content a:not(.sl-link-button):not(.sl-anchor-link) {
+  color: var(--accent-dim);
+  transition: color 0.3s var(--ease);
+}
+
+.sl-markdown-content a:not(.sl-link-button):not(.sl-anchor-link):hover {
+  color: var(--accent-secondary);
+}
+
+/* Navigation in monospace */
+.sidebar-content,
+.right-sidebar,
+.sidebar-content a,
+starlight-menu-button {
+  font-family: var(--font-mono);
+  font-size: var(--sl-text-sm);
+}
+
+.sidebar-content a {
+  border-radius: 4px;
+}
+
+.sidebar-content a:hover {
+  color: var(--accent-secondary);
+}
+
+.sidebar-content a[aria-current="page"] {
+  background: var(--sl-color-accent-low);
+  color: var(--accent-dim);
+}
+
+/* Inline code */
+.sl-markdown-content :not(pre) > code {
+  font-family: var(--font-mono);
+  color: var(--accent-dim);
+  background: var(--surface-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+}
+
+/* Code frames: Linux titlebar with square window buttons */
+.expressive-code {
+  --ec-brdRad: 8px;
+  --ec-brdCol: var(--border-subtle);
+  --ec-codeBg: var(--surface-2);
+  --ec-codeFontFml: var(--font-mono);
+  --ec-frm-edBg: var(--surface-2);
+  --ec-frm-edTabBarBg: var(--titlebar);
+  --ec-frm-trmTtbBg: var(--titlebar);
+  --ec-frm-trmBg: var(--surface-2);
+  --ec-frm-frameBoxShdCssVal: none;
+}
+
+.expressive-code .frame {
+  border-radius: 8px;
+}
+
+.expressive-code .frame:not(.has-title):not(.is-terminal)::before,
+.expressive-code .frame.is-terminal .header::before {
+  content: "";
+  display: block;
+  height: 32px;
+  background:
+    linear-gradient(#fbbf24, #fbbf24) 12px 10px / 12px 12px no-repeat,
+    linear-gradient(#10b981, #10b981) 32px 10px / 12px 12px no-repeat,
+    linear-gradient(#ef4444, #ef4444) 52px 10px / 12px 12px no-repeat,
+    var(--titlebar);
+  border-bottom: 1px solid var(--border-default);
+  border-radius: 8px 8px 0 0;
+}
+
+.expressive-code .frame.is-terminal .header {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.expressive-code .frame.is-terminal .header::before {
+  position: static;
+  width: 100%;
+  opacity: 1;
+  mask: none;
+  -webkit-mask: none;
+}
+
+/* Tables */
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content :is(th, td) {
+  padding: 0.55rem 0.9rem;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sl-markdown-content tr:last-child td {
+  border-bottom: none;
+}
+
+.sl-markdown-content thead th {
+  background: var(--titlebar);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-align: start;
+}
+
+/* Cards: editor windows with titlebar */
+.sl-markdown-content .card {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #151e2c 0%, #111827 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  transition:
+    box-shadow 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.sl-markdown-content .card::before {
+  content: "";
+  display: block;
+  height: 32px;
+  flex: none;
+  background:
+    linear-gradient(#fbbf24, #fbbf24) 12px 10px / 12px 12px no-repeat,
+    linear-gradient(#10b981, #10b981) 32px 10px / 12px 12px no-repeat,
+    linear-gradient(#ef4444, #ef4444) 52px 10px / 12px 12px no-repeat,
+    var(--titlebar);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.sl-markdown-content .card:hover {
+  box-shadow: 0 25px 50px -12px rgb(96 165 250 / 0.35);
+  transform: translateY(-2px);
+}
+
+.sl-markdown-content .card .title,
+.sl-markdown-content .card .body {
+  margin-inline: 1rem;
+}
+
+.sl-markdown-content .card .title {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  color: #fff;
+}
+
+.sl-markdown-content .card .body {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.sl-markdown-content .starlight-aside {
+  border-radius: 8px;
+}
+
+/* Buttons */
+.sl-link-button {
+  font-family: var(--font-mono);
+  border-radius: 8px;
+  transition: all 0.3s var(--ease);
+}
+
+.sl-link-button.primary {
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  border-color: transparent;
+  color: #fff;
+}
+
+.sl-link-button.primary:hover {
+  box-shadow: 0 10px 25px -8px rgb(96 165 250 / 0.6);
+  transform: translateY(-1px);
+}
+
+/* Home hero */
+.hero h1 {
+  font-family: var(--font-mono);
+  width: fit-content;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero h1::before {
+  content: "> ";
+  -webkit-text-fill-color: var(--accent);
+}
+
+.hero img {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Page entrance, same motion as the portfolio */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+main {
+  animation: page-enter 0.3s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  .hero img,
+  .site-title::after {
+    animation: none;
+  }
+}
