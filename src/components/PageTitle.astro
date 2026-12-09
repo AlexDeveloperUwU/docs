@@ -4,12 +4,21 @@ import Default from "@astrojs/starlight/components/PageTitle.astro";
 const { entry, locale } = Astro.locals.starlightRoute;
 
 const parts = entry.id.split("/").filter((p) => p !== locale);
-const path = `~/docs/${parts.join("/")}.md`;
+const segments = ["~", "docs", ...parts.slice(0, -1), `${parts.at(-1)}.md`];
 ---
 
 <div class="window">
   <div class="titlebar">
-    <span class="path">{path}</span>
+    <span class="path">
+      {
+        segments.map((segment, i) => (
+          <>
+            <span class="segment">{segment}</span>
+            {i < segments.length - 1 && <>/<wbr /></>}
+          </>
+        ))
+      }
+    </span>
     <span class="controls" aria-hidden="true"><i></i><i></i><i></i></span>
   </div>
   <div class="body"><Default {...Astro.props}><slot /></Default></div>
@@ -30,7 +39,7 @@ const path = `~/docs/${parts.join("/")}.md`;
     justify-content: space-between;
     gap: 12px;
     min-height: 36px;
-    padding: 8px 16px;
+    padding: 10px 16px;
     background: var(--titlebar);
     border-bottom: 1px solid var(--border-default);
   }
@@ -40,8 +49,13 @@ const path = `~/docs/${parts.join("/")}.md`;
     font-size: var(--sl-text-xs);
     color: var(--syntax-comment);
     min-width: 0;
-    overflow-wrap: anywhere;
+    line-height: 1.6;
   }
+
+  .segment {
+    white-space: nowrap;
+  }
+
 
   .controls {
     display: flex;
@@ -73,5 +87,11 @@ const path = `~/docs/${parts.join("/")}.md`;
 
   .body :global(h1) {
     margin: 0;
+  }
+
+  @media (max-width: 30rem) {
+    .controls {
+      display: none;
+    }
   }
 </style>
