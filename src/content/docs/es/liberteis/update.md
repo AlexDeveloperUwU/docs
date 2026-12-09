@@ -7,7 +7,7 @@ Estos son los pasos para actualizar LiberTeis en tu servidor. Síguelos con cuid
 
 ## 1. Requisitos previos
 
-Tu servidor debe cumplir los mismos [requisitos de la instalación](/es/liberteis/instalacion/#1-requisitos-previos).
+Tu servidor debe cumplir los mismos [requisitos de la instalación](/es/liberteis/installation/#1-requisitos-previos).
 
 ## 2. Actualización de LiberTeis
 

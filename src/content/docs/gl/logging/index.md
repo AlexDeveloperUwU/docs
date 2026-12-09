@@ -41,9 +41,9 @@ As funcións do evento ancho non chaman ao logger ata `endEvent`, e fano exactam
 
 ## Seguintes pasos
 
-- [Instalación](/gl/logging/instalacion/): instala e obtén a túa primeira liña de log.
-- [Configuración](/gl/logging/configuracion/): todas as opcións, variables de contorna e formatos de saída.
-- [Uso](/gl/logging/uso/): eventos anchos, operacións aniñadas, Express, erros e redacción.
+- [Instalación](/gl/logging/installation/): instala e obtén a túa primeira liña de log.
+- [Configuración](/gl/logging/configuration/): todas as opcións, variables de contorna e formatos de saída.
+- [Uso](/gl/logging/usage/): eventos anchos, operacións aniñadas, Express, erros e redacción.
 
 ## Autor
 

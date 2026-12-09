@@ -3,20 +3,8 @@ import Default from "@astrojs/starlight/components/PageTitle.astro";
 
 const { entry, locale } = Astro.locals.starlightRoute;
 
-// English pages live under Spanish file names (shared slugs for the language picker).
-const english: Record<string, string> = {
-  proyectos: "projects",
-  instalacion: "installation",
-  configuracion: "configuration",
-  uso: "usage",
-  actualizacion: "update",
-};
-
 const parts = entry.id.split("/").filter((p) => p !== locale);
-const file = parts.pop() ?? "index";
-const dir = parts.map((p) => (locale ? p : (english[p] ?? p)));
-const name = locale ? file : (english[file] ?? file);
-const path = `~/docs/${[...dir, name].join("/")}.md`;
+const path = `~/docs/${parts.join("/")}.md`;
 ---
 
 <div class="window">

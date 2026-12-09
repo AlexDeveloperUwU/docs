@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-09
+
+### Added
+- Clipperino documentation in English, Spanish and Galician: overview, a user guide (getting started, CSV format, editor, AI suggestions, preview, audio, export and projects, troubleshooting) and a technical reference (architecture, data formats, storage, AI internals, development), with screenshots.
+- Clipperino entry in the sidebar and in the project list.
+
+### Changed
+- Page routes are now English in every language (`projects`, `installation`, `update`, `configuration`, `usage`). The old Spanish routes redirect to the new ones.
+- The page title bar shows the real file path of each page.
+
 ## [2.1.0] - 2026-12-09
 
 ### Added

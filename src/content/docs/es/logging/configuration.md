@@ -19,7 +19,7 @@ Todas se pasan a `createLogger(options)`.
 | `pretty` | boolean | `LOG_PRETTY`, si no `true` salvo en producción | Consola con formato (necesita `pino-pretty`). |
 | `seq` | object | activo solo si hay URL de servidor | Ajustes del flujo a Seq, ver abajo. |
 | `seqLevel` | string | `info` (dev) / `warn` (producción) | Nivel mínimo enviado a Seq. |
-| `outcomeLevels` | object | ver [Resultados](/es/logging/uso/#resultados) | Cambios del nivel de pino por resultado. |
+| `outcomeLevels` | object | ver [Resultados](/es/logging/usage/#resultados) | Cambios del nivel de pino por resultado. |
 | `redact` | string[] | ninguno | Rutas de redacción extra, unidas a las de por defecto. |
 | `redactRemove` | string[] | ninguno | Rutas de redacción por defecto que se quitan a propósito. |
 | `redactCensor` | string \| function | máscara proporcional | Valor de reemplazo, o `(value, path) => string`. |

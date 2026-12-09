@@ -41,9 +41,9 @@ The wide-event functions never call the logger until `endEvent`, and they do so 
 
 ## Next steps
 
-- [Installation](/logging/instalacion/): install and get your first log line.
-- [Configuration](/logging/configuracion/): every option, env var and output format.
-- [Usage](/logging/uso/): wide events, nested operations, Express, errors and redaction.
+- [Installation](/logging/installation/): install and get your first log line.
+- [Configuration](/logging/configuration/): every option, env var and output format.
+- [Usage](/logging/usage/): wide events, nested operations, Express, errors and redaction.
 
 ## Author
 

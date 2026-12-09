@@ -19,7 +19,7 @@ All options are passed to `createLogger(options)`.
 | `pretty` | boolean | `LOG_PRETTY`, else `true` unless production | Pretty console output (needs `pino-pretty`). |
 | `seq` | object | enabled only if a server URL is set | Seq stream settings, see below. |
 | `seqLevel` | string | `info` (dev) / `warn` (production) | Minimum level sent to Seq. |
-| `outcomeLevels` | object | see [Outcomes](/logging/uso/#outcomes) | Per-outcome pino level overrides. |
+| `outcomeLevels` | object | see [Outcomes](/logging/usage/#outcomes) | Per-outcome pino level overrides. |
 | `redact` | string[] | none | Extra redaction paths, merged with the defaults. |
 | `redactRemove` | string[] | none | Default redaction paths to remove on purpose. |
 | `redactCensor` | string \| function | proportional mask | Replacement value, or `(value, path) => string`. |

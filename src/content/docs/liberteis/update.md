@@ -7,7 +7,7 @@ These are the steps to update LiberTeis on your server. Follow them carefully fo
 
 ## 1. Prerequisites
 
-Your server must meet the same [installation requirements](/liberteis/instalacion/#1-prerequisites).
+Your server must meet the same [installation requirements](/liberteis/installation/#1-prerequisites).
 
 ## 2. Updating LiberTeis
 
