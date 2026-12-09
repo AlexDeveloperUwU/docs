@@ -28,8 +28,9 @@ const path = `~/docs/${parts.join("/")}.md`;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 36px;
-    padding: 0 16px;
+    gap: 12px;
+    min-height: 36px;
+    padding: 8px 16px;
     background: var(--titlebar);
     border-bottom: 1px solid var(--border-default);
   }
@@ -38,10 +39,13 @@ const path = `~/docs/${parts.join("/")}.md`;
     font-family: var(--font-mono);
     font-size: var(--sl-text-xs);
     color: var(--syntax-comment);
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .controls {
     display: flex;
+    flex-shrink: 0;
     gap: 8px;
   }
 
