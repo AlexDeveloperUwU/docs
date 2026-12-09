@@ -32,7 +32,10 @@ export default defineConfig({
       },
       lastUpdated: true,
       customCss: ["./src/styles/custom.css"],
-      components: { Footer: "./src/components/Footer.astro" },
+      components: {
+        Footer: "./src/components/Footer.astro",
+        PageTitle: "./src/components/PageTitle.astro",
+      },
       head: [
         { tag: "link", attrs: { rel: "icon", href: logo } },
         { tag: "meta", attrs: { name: "theme-color", content: "#1ba1c2" } },

@@ -1,0 +1,85 @@
+---
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+
+const { entry, locale } = Astro.locals.starlightRoute;
+
+// English pages live under Spanish file names (shared slugs for the language picker).
+const english: Record<string, string> = {
+  proyectos: "projects",
+  instalacion: "installation",
+  configuracion: "configuration",
+  uso: "usage",
+  actualizacion: "update",
+};
+
+const parts = entry.id.split("/").filter((p) => p !== locale);
+const file = parts.pop() ?? "index";
+const dir = parts.map((p) => (locale ? p : (english[p] ?? p)));
+const name = locale ? file : (english[file] ?? file);
+const path = `~/docs/${[...dir, name].join("/")}.md`;
+---
+
+<div class="window">
+  <div class="titlebar">
+    <span class="path">{path}</span>
+    <span class="controls" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+  <div class="body"><Default {...Astro.props}><slot /></Default></div>
+</div>
+
+<style>
+  .window {
+    background: linear-gradient(135deg, #151e2c 0%, #111827 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 0.25rem;
+  }
+
+  .titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 36px;
+    padding: 0 16px;
+    background: var(--titlebar);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .path {
+    font-family: var(--font-mono);
+    font-size: var(--sl-text-xs);
+    color: var(--syntax-comment);
+  }
+
+  .controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .controls i {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+  }
+
+  .controls i:nth-child(1) {
+    background: #fbbf24;
+  }
+
+  .controls i:nth-child(2) {
+    background: #10b981;
+  }
+
+  .controls i:nth-child(3) {
+    background: #ef4444;
+  }
+
+  .body {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .body :global(h1) {
+    margin: 0;
+  }
+</style>

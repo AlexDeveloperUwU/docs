@@ -24,7 +24,16 @@
   --sl-font: var(--font-sans);
   --sl-font-system: var(--font-sans);
   --sl-font-system-mono: var(--font-mono);
-  --sl-content-width: 50rem;
+  --sl-content-width: 48rem;
+  --sl-content-pad-x: 1.5rem;
+  --sl-line-height: 1.75;
+
+  /* Calmer type scale: monospace headings are wide, so they stay smaller on phones */
+  --sl-text-h1: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+  --sl-text-h2: clamp(1.35rem, 1.1rem + 1.1vw, 1.7rem);
+  --sl-text-h3: clamp(1.1rem, 1rem + 0.5vw, 1.25rem);
+  --sl-text-h4: 1.05rem;
+  --sl-text-code: 0.85rem;
 }
 
 /* The portfolio is dark only: light mode uses the same palette and the picker is hidden. */
@@ -45,7 +54,7 @@
   --sl-color-gray-7: var(--surface-1);
   --sl-color-black: var(--surface-0);
   --sl-color-bg: var(--surface-0);
-  --sl-color-bg-nav: rgb(15 23 42 / 0.8);
+  --sl-color-bg-nav: var(--surface-1);
   --sl-color-bg-sidebar: var(--surface-1);
   --sl-color-bg-inline-code: var(--surface-3);
   --sl-color-hairline: var(--border-subtle);
@@ -90,23 +99,11 @@ header.header {
   color: var(--accent);
 }
 
-.site-title::after {
-  content: "_";
-  color: var(--accent);
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
 .site-title:hover {
   color: transparent;
   background: linear-gradient(135deg, #3b82f6, #06b6d4);
   -webkit-background-clip: text;
   background-clip: text;
-}
-
-@keyframes pulse {
-  50% {
-    opacity: 0.4;
-  }
 }
 
 /* Headings: `// ` comment prefix + gradient, like the portfolio sections */
@@ -117,8 +114,69 @@ header.header {
   letter-spacing: -0.01em;
 }
 
-.sl-markdown-content h2 {
+.sl-markdown-content > * + * {
+  margin-top: 1.5rem;
+}
+
+.sl-markdown-content > h2,
+.sl-markdown-content > .sl-heading-wrapper:is(.level-h2) {
+  margin-top: 3.5rem;
+}
+
+.sl-markdown-content > .sl-heading-wrapper:first-child:is(.level-h2) {
+  margin-top: 0;
+}
+
+/* A heading groups with the content under it, not the content above */
+.sl-markdown-content > .sl-heading-wrapper + * {
+  margin-top: 1rem;
+}
+
+.sl-markdown-content > .sl-heading-wrapper:is(.level-h3, .level-h4) {
   margin-top: 2.5rem;
+}
+
+.sl-markdown-content li + li {
+  margin-top: 0.5rem;
+}
+
+.sl-markdown-content :is(ul, ol) {
+  padding-inline-start: 1.25rem;
+}
+
+.sl-markdown-content ul > li::marker {
+  color: var(--accent);
+}
+
+.sl-markdown-content ol > li::marker {
+  color: var(--syntax-comment);
+  font-family: var(--font-mono);
+}
+
+.sl-markdown-content :is(p, li) {
+  text-wrap: pretty;
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.sl-markdown-content strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.sl-markdown-content a:not(.sl-link-button):not(.sl-anchor-link) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background: rgb(59 130 246 / 0.35);
+}
+
+.sl-markdown-content h2 {
+  margin-top: 0;
   background: linear-gradient(135deg, #3b82f6, #06b6d4);
   -webkit-background-clip: text;
   background-clip: text;
@@ -145,6 +203,41 @@ header.header {
   color: var(--accent-secondary);
 }
 
+/* Mobile menu button and table-of-contents bar */
+.sl-menu-button {
+  background: var(--surface-3);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  color: var(--accent-dim);
+  box-shadow: none;
+}
+
+.sl-menu-button[aria-expanded="true"] {
+  background: var(--sl-color-accent-low);
+}
+
+mobile-starlight-toc nav,
+mobile-starlight-toc summary {
+  background: var(--surface-1);
+}
+
+/* Language picker: keep Starlight's font so the label is not clipped */
+starlight-lang-select select {
+  font-family: var(--font-sans);
+  min-width: 9rem;
+}
+
+/* Copy button sits inside the titlebar instead of poking out of it */
+.expressive-code .copy {
+  inset-block-start: 4px;
+  inset-inline-end: 8px;
+}
+
+.expressive-code .copy button {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
 /* Navigation in monospace */
 .sidebar-content,
 .right-sidebar,
@@ -164,7 +257,22 @@ starlight-menu-button {
 
 .sidebar-content a[aria-current="page"] {
   background: var(--sl-color-accent-low);
+  color: #fff;
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.right-sidebar a[aria-current="true"] {
   color: var(--accent-dim);
+}
+
+/* Titlebar replaces the hairline between title and content */
+main .content-panel + .content-panel {
+  border-top: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
 }
 
 /* Inline code */
@@ -182,6 +290,10 @@ starlight-menu-button {
   --ec-brdCol: var(--border-subtle);
   --ec-codeBg: var(--surface-2);
   --ec-codeFontFml: var(--font-mono);
+  --ec-codeFontSize: 0.85rem;
+  --ec-codeLineHt: 1.7;
+  --ec-codePadInl: 1.1rem;
+  --ec-codePadBlk: 1rem;
   --ec-frm-edBg: var(--surface-2);
   --ec-frm-edTabBarBg: var(--titlebar);
   --ec-frm-trmTtbBg: var(--titlebar);
@@ -234,8 +346,25 @@ starlight-menu-button {
   font-size: var(--sl-text-sm);
 }
 
+@media (max-width: 50rem) {
+  .sl-markdown-content table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.sl-markdown-content tbody tr:nth-child(even) td {
+  background: rgb(255 255 255 / 0.02);
+}
+
+.sl-markdown-content td:first-child code {
+  white-space: nowrap;
+}
+
 .sl-markdown-content :is(th, td) {
-  padding: 0.55rem 0.9rem;
+  padding: 0.7rem 1rem;
+  line-height: 1.6;
+  vertical-align: top;
   border: none;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -322,7 +451,16 @@ starlight-menu-button {
   transform: translateY(-1px);
 }
 
-/* Home hero */
+/* Home hero: Starlight pads it with up to 10rem, which leaves a hole above the cards */
+.hero {
+  padding-block: 2.5rem 1.5rem;
+}
+
+.hero + .sl-markdown-content,
+.hero + * {
+  margin-top: 0;
+}
+
 .hero h1 {
   font-family: var(--font-mono);
   width: fit-content;
@@ -335,6 +473,12 @@ starlight-menu-button {
 .hero h1::before {
   content: "> ";
   -webkit-text-fill-color: var(--accent);
+}
+
+.hero .hero-html img {
+  width: min(100%, 22rem);
+  max-width: 100% !important;
+  height: auto;
 }
 
 .hero img {
@@ -361,8 +505,7 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   main,
-  .hero img,
-  .site-title::after {
+  .hero img {
     animation: none;
   }
 }
