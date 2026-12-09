@@ -59,6 +59,31 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: "Logging",
+          items: [
+            {
+              slug: "logging",
+              label: "Overview",
+              translations: { es: "Inicio", gl: "Inicio" },
+            },
+            {
+              slug: "logging/instalacion",
+              label: "Installation",
+              translations: { es: "Instalación", gl: "Instalación" },
+            },
+            {
+              slug: "logging/configuracion",
+              label: "Configuration",
+              translations: { es: "Configuración", gl: "Configuración" },
+            },
+            {
+              slug: "logging/uso",
+              label: "Usage",
+              translations: { es: "Uso", gl: "Uso" },
+            },
+          ],
+        },
       ],
     }),
   ],
