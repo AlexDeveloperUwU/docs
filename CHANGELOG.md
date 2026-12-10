@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-12-10
+
+### Changed
+- The site is now called DocHub (title, header and llms.txt project name).
+- The "On this page" panel is quieter: no divider, more spacing, muted links that brighten on hover and for the current section.
+- The header search box is centered on the screen, with the GitHub link and language picker pinned to the right.
+- Added more spacing between projects in the sidebar.
+
+### Removed
+- The four feature cards from the home page, in all languages.
+- The custom "created by… GPL-3.0" credit line at the bottom of every page.
+
 ## [2.2.3] - 2026-12-10
 
 ### Fixed

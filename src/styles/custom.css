@@ -88,6 +88,17 @@ header.header {
   -webkit-backdrop-filter: blur(12px);
 }
 
+/* Keep the search box centered on the viewport, not between title and right group */
+@media (min-width: 50rem) {
+  .header > .header {
+    grid-template-columns: 1fr 17.5rem 1fr;
+  }
+
+  .header > .header > .right-group {
+    justify-self: end;
+  }
+}
+
 .site-title {
   font-family: var(--font-mono);
   font-weight: 700;
@@ -251,6 +262,10 @@ starlight-menu-button {
   border-radius: 4px;
 }
 
+.sidebar-content .top-level > li + li {
+  margin-top: 1.25rem;
+}
+
 .sidebar-content a:hover {
   color: var(--accent-secondary);
 }
@@ -259,6 +274,31 @@ starlight-menu-button {
   background: var(--sl-color-accent-low);
   color: #fff;
   box-shadow: inset 2px 0 0 var(--accent);
+}
+
+/* "On this page": no divider, more air, muted until hovered or active */
+html .right-sidebar {
+  border-inline-start: none;
+}
+
+html .right-sidebar-panel {
+  padding-inline-start: 2.5rem;
+}
+
+html .right-sidebar-panel h2 {
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-xs);
+  font-weight: 500;
+}
+
+html .right-sidebar-panel a {
+  opacity: 0.55;
+  transition: opacity 0.2s var(--ease);
+}
+
+html .right-sidebar-panel a:hover,
+html .right-sidebar-panel a[aria-current="true"] {
+  opacity: 1;
 }
 
 .right-sidebar a[aria-current="true"] {

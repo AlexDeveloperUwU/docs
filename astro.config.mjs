@@ -29,9 +29,9 @@ export default defineConfig({
   integrations: [
     starlight({
       title: {
-        en: "Documentation",
-        es: "Documentación",
-        gl: "Documentación",
+        en: "DocHub",
+        es: "DocHub",
+        gl: "DocHub",
       },
       description: "The official documentation for AlexDeveloperUwU's projects",
       defaultLocale: "root",
@@ -55,14 +55,13 @@ export default defineConfig({
         starlightLinksValidator(),
         starlightImageZoom(),
         starlightLlmsTxt({
-          projectName: "AlexDevUwU Docs",
+          projectName: "DocHub",
           description: "Documentation for AlexDeveloperUwU's projects: Clipperino, LiberTeis and Logging.",
         }),
         starlightScrollToTop(),
       ],
       customCss: ["./src/styles/custom.css"],
       components: {
-        Footer: "./src/components/Footer.astro",
         PageTitle: "./src/components/PageTitle.astro",
       },
       head: [
