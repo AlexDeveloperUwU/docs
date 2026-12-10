@@ -1,0 +1,13 @@
+# DocHub
+
+> Documentation for AlexDeveloperUwU's projects: Clipperino, LiberTeis and Logging.
+
+## Documentation Sets
+
+- [Abridged documentation](https://docs.alexdevuwu.com/llms-small.txt): a compact version of the documentation for DocHub, with non-essential content removed
+- [Complete documentation](https://docs.alexdevuwu.com/llms-full.txt): the full documentation for DocHub
+
+## Notes
+
+- The complete documentation includes all content from the official documentation
+- The content is automatically generated from the same source as the official documentation
