@@ -15,13 +15,13 @@ The result is the application you can find, download and run [in this repository
 
 ## Key features
 
-- Event management through a calendar or an event list.
-- User management through a user table.
-- A dedicated section for the screens (for example, a Raspberry Pi or similar) that shows the week's events and a QR code so people can read all the details of an event.
-- Automatically generated web page with the full details of each event.
-- Local, encrypted user authentication.
-- Web pages restricted to the devices they are meant for.
-- Export of both the user list and the event list in several formats.
+- Events with a description, duration, category and cover image.
+- Bookings that place an event in a space on a date, either once or repeated on chosen weekdays.
+- Spaces and categories, where each category defines the spaces its events can use.
+- A calendar and a table view for bookings, with tables for events, spaces, categories and users.
+- A public screen page (`/info/screen`) for the library screens that shows the next seven days of bookings.
+- Three user roles: normal, manager and administrator.
+- Login with email and password or with a single-use email link, plus password reset by email.
 - Translations available in Galician, Spanish and English.
 
 ## Where to go next
@@ -30,6 +30,8 @@ The result is the application you can find, download and run [in this repository
 | --- | --- |
 | Install LiberTeis on my server | [Installing LiberTeis](/liberteis/installation/) |
 | Update an existing installation | [Updating LiberTeis](/liberteis/update/) |
+| Configure the app name, weekends or email | [Configuration](/liberteis/configuration/) |
+| Learn what each role can do and how to book an event | [Usage](/liberteis/usage/) |
 
 ## Author
 

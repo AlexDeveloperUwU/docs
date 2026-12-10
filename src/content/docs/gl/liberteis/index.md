@@ -15,13 +15,13 @@ O resultado é a aplicación que podes atopar, descargar e executar [neste repos
 
 ## Características clave
 
-- Xestión de eventos mediante un calendario ou un listado de eventos.
-- Xestión de usuarios mediante unha táboa de usuarios.
-- Apartado específico para as pantallas (por exemplo, unha Raspberry Pi ou similar) onde se amosan os eventos da semana e un QR para que as persoas poidan consultar toda a información do evento.
-- Páxina web xerada automaticamente con todos os detalles de cada evento.
-- Autenticación de usuarios local e cifrada.
-- Páxinas web limitadas aos dispositivos para os que están destinadas.
-- Exportación da lista de usuarios e da lista de eventos en distintos formatos.
+- Eventos con descrición, duración, categoría e imaxe de portada.
+- Reservas que sitúan un evento nun espazo nunha data, unha soa vez ou repetidas nos días da semana elixidos.
+- Espazos e categorías, onde cada categoría define os espazos que poden usar os seus eventos.
+- Vista de calendario e de táboa para as reservas, e táboas para eventos, espazos, categorías e usuarios.
+- Unha páxina pública para as pantallas (`/info/screen`) que amosa as reservas dos próximos sete días.
+- Tres roles de usuario: normal, xestor e administrador.
+- Inicio de sesión con correo e contrasinal ou cunha ligazón dun só uso por correo, e restablecemento do contrasinal por correo.
 - Traducións dispoñibles en galego, español e inglés.
 
 ## Seguintes pasos
@@ -30,6 +30,8 @@ O resultado é a aplicación que podes atopar, descargar e executar [neste repos
 | --- | --- |
 | Instalar LiberTeis no meu servidor | [Instalar LiberTeis](/gl/liberteis/installation/) |
 | Actualizar unha instalación existente | [Actualizar LiberTeis](/gl/liberteis/update/) |
+| Configurar o nome da app, os fins de semana ou o correo | [Configuración](/gl/liberteis/configuration/) |
+| Saber que pode facer cada rol e como reservar un evento | [Uso](/gl/liberteis/usage/) |
 
 ## Autor
 
