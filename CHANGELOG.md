@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-12-10
+
+### Added
+- LiberTeis: Configuration and Usage pages (settings, email server, roles, bookings, library screen), in all three languages.
+
+### Changed
+- LiberTeis: the overview now lists only features that exist in the app, and links to the new pages.
+
+### Removed
+- LiberTeis: claims about list export, per-event pages, QR codes on the screen and device-restricted pages, which the app does not implement.
+
 ## [2.3.0] - 2026-12-10
 
 ### Changed

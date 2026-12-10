@@ -177,6 +177,16 @@ export default defineConfig({
               label: "Update",
               translations: { es: "Actualización", gl: "Actualización" },
             },
+            {
+              slug: "liberteis/configuration",
+              label: "Configuration",
+              translations: { es: "Configuración", gl: "Configuración" },
+            },
+            {
+              slug: "liberteis/usage",
+              label: "Usage",
+              translations: { es: "Uso", gl: "Uso" },
+            },
           ],
         },
         {
