@@ -126,12 +126,21 @@ header.header {
 }
 
 .sl-markdown-content > * + * {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+/* The page-title window and the content below it sit close together */
+.content-panel:first-of-type {
+  padding-bottom: 0;
+}
+
+.content-panel + .content-panel {
+  padding-top: 1rem;
 }
 
 .sl-markdown-content > h2,
 .sl-markdown-content > .sl-heading-wrapper:is(.level-h2) {
-  margin-top: 3.5rem;
+  margin-top: 2.25rem;
 }
 
 .sl-markdown-content > .sl-heading-wrapper:first-child:is(.level-h2) {
@@ -144,7 +153,7 @@ header.header {
 }
 
 .sl-markdown-content > .sl-heading-wrapper:is(.level-h3, .level-h4) {
-  margin-top: 2.5rem;
+  margin-top: 1.75rem;
 }
 
 .sl-markdown-content li + li {
